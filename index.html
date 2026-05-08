@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <span>Home</span>
+        </nav>
+    </header>
+<main>
+    <section id="form-post">
+        <form action="" method="" id="formulario">
+            <input type="text" placeholder="Titulo" id="titulo-post">
+            <textarea  id="text-post" cols="30" rows="5" placeholder="Digite o texto..."></textarea>
+            <button type="submit"  id="bt-postar">Postar</button>
+        </form>
+    </section>
+
+    <section id="response">
+    <h2 id="output-titulo"></h2>
+    <p id="output-post"></p>
+    </section>
+</main>
+<script>
+class PacoteBuscador{
+    constructor(url){
+        this.url = url;
+    }
+
+    get(endpoint){
+    return fetch(this.url+endpoint).then(response=>response.json());
+    }
+
+    post(endpoint,body){
+       return  this._send("post",endpoint, body);
+    }
+
+    put(endpoint,body){
+       return  this._send("put",endpoint, body);
+    }
+
+    _send(method,endpoint,body){
+        return fetch(this.url+endpoint, {
+            method,
+            headers:{
+                "Content-Type":"application/json; charset=UTF-8;"
+            },
+            body: JSON.stringify(body)
+        }).then(response=>response.json())
+    }
+}
+    const api = new PacoteBuscador("https://jsonplaceholder.typicode.com")
+    const nome = document.querySelector("#titulo-post");
+    const formulario = document.querySelector("#formulario")
+    const tituloPost = document.querySelector("#titulo-post")
+    const textPost = document.querySelector("#text-post")
+    const outputTitulo = document.querySelector("#output-titulo")
+    const outputPost = document.querySelector("#output-post")
+
+formulario.addEventListener("submit",event=>{
+    event.preventDefault();
+    const data = {
+        title: tituloPost.value,
+        body: textPost.value,
+        userID:1
+    }
+   api.post("/posts",data).then(res=>{
+    outputTitulo.textContent= data.title;
+    outputPost.textContent = data.body;
+   })
+})
+</script>
+</body>
+</html>
